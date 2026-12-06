@@ -1,5 +1,5 @@
 import { isValidObjectId } from "mongoose";
-import VacationPackage from "../models/vacationPackage.model.js";
+import VacationPackage from "../model/vacationPackage.model.js";
 
 export const getAllVacationPackages = async (req, res, next) => {
     try {

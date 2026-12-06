@@ -1,6 +1,7 @@
 import "dotenv/config";
 import express from "express";
 import { connectDB } from "./src/config/db.js";
+import { env } from "./src/config/env.js";
 
 import bookingRouter from "./src/Routes/bookingRoutes.js";
 import destinationRouter from "./src/Routes/destinationRoutes.js";
@@ -10,7 +11,7 @@ import vacationPackageRouter from "./src/Routes/vacationPackageRoutes.js";
 import { errorHandler } from "./middlewares/errors.middleware.js";
 
 const app = express();
-const port = process.env.PORT ?? 5000;
+const port = env.PORT;
 
 // קריאת JSON
 app.use(express.json());

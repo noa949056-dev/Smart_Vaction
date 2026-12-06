@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import bcrypt from "bcrypt";
+import { env } from "../config/env.js";
 
 const userSchema = new mongoose.Schema(
   {
@@ -24,6 +25,11 @@ const userSchema = new mongoose.Schema(
       required: true,
       trim: true,
     },
+    role: {
+      type: String,
+      enum: ["user", "admin"],
+      default: "user",
+    },
   },
   { timestamps: true }
 );
@@ -32,7 +38,7 @@ const userSchema = new mongoose.Schema(
 userSchema.pre("save", async function () {
   if (!this.isModified("password")) return;
 
-  const saltRounds = Number(process.env.SALT_ROUNDS) || 12;
+  const saltRounds = Number(env.SALT_ROUNDS) || 12;
   this.password = await bcrypt.hash(this.password, saltRounds);
 });
 
@@ -43,7 +49,7 @@ userSchema.pre("findOneAndUpdate", async function () {
 
   if (!password) return;
 
-  const saltRounds = Number(process.env.SALT_ROUNDS) || 12;
+  const saltRounds = Number(env.SALT_ROUNDS) || 12;
   const hash = await bcrypt.hash(password, saltRounds);
 
   if (update.$set) {

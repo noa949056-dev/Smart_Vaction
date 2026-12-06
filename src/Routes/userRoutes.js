@@ -16,6 +16,7 @@ import {
   updatePasswordSchema 
 } from '../../Validations/user.validate.js';
 import { validateBody } from '../../middlewares/validateJoi.middleware.js';
+import { auth, authAdmin } from '../../middlewares/auth.middleware.js';
 
 const router = Router();
 
@@ -30,6 +31,7 @@ router.post('/register', validateRegister, register);
 router.post('/login', validateSignIn, login);
 
 // נתיבי ניהול משתמשים
+router.use(auth, authAdmin);
 router.get('/', getAllUsers);
 router.get('/:id', getUserById);
 router.put('/:id', validateUpdateUser, updateUser);

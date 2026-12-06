@@ -1,7 +1,7 @@
 import { isValidObjectId } from "mongoose";
 import User from "../model/user.model.js";
-import jwt from "jsonwebtoken";
-import { AppError } from "../utils/AppError.js";
+import { AppError } from "../../utils/AppError.js";
+import { createToken } from "../../utils/jwt.js";
 
 
 //הרשמה
@@ -16,11 +16,7 @@ export const register = async (req, res, next) => {
       phone,
     });
 
-    const token = jwt.sign(
-      { id: user._id, username: user.username },
-      process.env.JWT_SECRET,
-      { expiresIn: "7d" }
-    );
+    const token = createToken(user);
 
     res.status(201).json({
       token,
@@ -45,11 +41,7 @@ export const login = async (req, res, next) => {
       throw new AppError("invalid username or password", 401);
     }
 
-    const token = jwt.sign(
-      { id: user._id, username: user.username },
-      process.env.JWT_SECRET,
-      { expiresIn: "7d" }
-    );
+    const token = createToken(user);
 
     res.json({
       token,
