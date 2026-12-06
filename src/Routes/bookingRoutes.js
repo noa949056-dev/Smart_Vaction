@@ -5,12 +5,13 @@ import {
   createBooking, 
   updateBooking, 
   deleteBooking 
-} from './Controller/booking.controller.js';
+} from '../Controller/booking.Controller.js';
 import { 
   AddBookingSchema, 
   updateBookingSchema 
-} from '../Validations/booking.validate.js';
-import { validateBody } from '../middlewares/validateJoi.middleware.js';
+} from '../../Validations/booking.validate.js';
+import { validateBody } from '../../middlewares/validateJoi.middleware.js';
+import { auth } from '../../middlewares/auth.middleware.js';
 
 const router = Router();
 
@@ -19,6 +20,7 @@ const validateAddBooking = validateBody(AddBookingSchema);
 const validateUpdateBooking = validateBody(updateBookingSchema);
 
 // נתיבי הראוטר
+router.use(auth);
 router.get('/', getAllBookings);
 router.get('/:id', getBookingById);
 router.post('/', validateAddBooking, createBooking);

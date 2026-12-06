@@ -19,4 +19,13 @@
 - Start the development server with `.env` loading and file watching: `npm run dev`.
 - Start the server normally: `npm start`.
 - The server uses `PORT` (defaults to `4000`) and `MONGO_URI` (the default is configured in `config/db.js`).
-- There is currently no test infrastructure; the `npm test` script is a placeholder that intentionally fails. Do not report it as a successful test, and add or update tests when test infrastructure is introduced.
+- Set `JWT_SECRET` in the environment; token creation and verification do not use an insecure fallback secret.
+- Run the Node.js built-in test suite with `npm test`.
+
+## Unit Testing Requirements
+- Add or update focused unit tests for every function or class created or modified, including Joi schemas and middleware.
+- Test important edge cases and failure behavior, not only the successful path.
+- Run the relevant focused tests after each change, then run `npm test` before considering the work complete.
+- Do not commit changes while the test suite is failing; resolve the failure or report the blocker first.
+- Add tests in stages: independent logic and schemas first, database behavior with mocked models next, and HTTP/server behavior after those layers.
+- Review AI-generated tests for missing edge cases and assertions that would pass even when the behavior is incorrect.

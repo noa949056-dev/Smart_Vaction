@@ -1,5 +1,5 @@
 import { isValidObjectId } from "mongoose";
-import Hotel from "../models/hotel.model.js";
+import Hotel from "../model/hotel.model.js";
 
 export const getAllHotels = async (req, res, next) => {
     try {
